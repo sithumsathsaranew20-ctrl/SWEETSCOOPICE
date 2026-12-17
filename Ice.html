@@ -1,0 +1,1037 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sweet Scoop | Ice Cream Shop</title>
+
+<!-- Font Awesome -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* GENERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #fffaf6;
+    color: #392b36;
+}
+
+:root {
+    --pink: #ff77a8;
+    --dark-pink: #ec528b;
+    --cream: #fffaf6;
+    --purple: #a78bfa;
+    --yellow: #ffd66b;
+    --dark: #392b36;
+}
+
+.container {
+    width: 85%;
+    margin: auto;
+}
+
+section {
+    padding: 85px 0;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.section-title span {
+    color: var(--dark-pink);
+}
+
+.section-description {
+    text-align: center;
+    color: #8c7c84;
+    margin-bottom: 45px;
+}
+
+/* HEADER */
+header {
+    background: white;
+    padding: 18px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 3px 15px #00000008;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    color: var(--dark);
+}
+
+.logo span {
+    color: var(--dark-pink);
+}
+
+nav {
+    display: flex;
+    gap: 28px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--dark);
+    font-size: 14px;
+    font-weight: 500;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--dark-pink);
+}
+
+.header-icons {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.header-icons i {
+    font-size: 20px;
+    color: var(--dark-pink);
+    cursor: pointer;
+}
+
+.cart-count {
+    background: var(--dark-pink);
+    color: white;
+    font-size: 11px;
+    padding: 3px 7px;
+    border-radius: 50%;
+    vertical-align: top;
+}
+
+.menu-btn {
+    display: none;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+/* HERO */
+.hero {
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    background:
+    linear-gradient(90deg, #fff2f4 35%, #fff2f488),
+    url("https://images.unsplash.com/photo-1560008581-09826d1de69e?w=1600")
+    center/cover;
+}
+
+.hero-content {
+    width: 85%;
+    margin: auto;
+}
+
+.hero-content .small-text {
+    color: var(--dark-pink);
+    letter-spacing: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 68px;
+    line-height: 1.2;
+    max-width: 650px;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: var(--dark-pink);
+}
+
+.hero p {
+    color: #786a72;
+    line-height: 1.8;
+    max-width: 500px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--dark-pink);
+    color: white;
+    padding: 14px 30px;
+    text-decoration: none;
+    border: none;
+    border-radius: 30px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: var(--dark);
+    transform: translateY(-4px);
+}
+
+/* FEATURES */
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.feature-card {
+    background: white;
+    text-align: center;
+    padding: 35px 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #00000006;
+}
+
+.feature-card i {
+    color: var(--dark-pink);
+    font-size: 35px;
+    margin-bottom: 18px;
+}
+
+.feature-card h3 {
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    color: #8c7c84;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* PRODUCTS */
+.products {
+    background: #fff0f4;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.product-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: .3s;
+    box-shadow: 0 5px 20px #00000008;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px #ec528b20;
+}
+
+.product-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    display: block;
+}
+
+.product-info {
+    padding: 23px;
+}
+
+.product-info .category {
+    color: var(--dark-pink);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.product-info h3 {
+    margin: 8px 0;
+    font-size: 20px;
+}
+
+.product-info p {
+    color: #8c7c84;
+    font-size: 13px;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.product-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.price {
+    color: var(--dark-pink);
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.add-cart {
+    background: var(--dark-pink);
+    color: white;
+    border: none;
+    padding: 11px 15px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.add-cart:hover {
+    background: var(--dark);
+}
+
+/* ABOUT */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 50px;
+}
+
+.about-image img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.about-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.about-content h2 span {
+    color: var(--dark-pink);
+}
+
+.about-content p {
+    color: #887982;
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+/* SPECIAL OFFER */
+.offer {
+    background:
+    linear-gradient(#37212ab0, #37212ab0),
+    url("https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=1500")
+    center/cover;
+    text-align: center;
+    color: white;
+    padding: 100px 20px;
+}
+
+.offer h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.offer p {
+    margin-bottom: 25px;
+    color: #f7e9ee;
+}
+
+/* TESTIMONIAL */
+.testimonial {
+    background: #fff0f4;
+    text-align: center;
+}
+
+.testimonial-card {
+    max-width: 650px;
+    background: white;
+    margin: auto;
+    padding: 40px;
+    border-radius: 15px;
+}
+
+.testimonial-card i {
+    font-size: 35px;
+    color: var(--pink);
+    margin-bottom: 20px;
+}
+
+.testimonial-card p {
+    color: #887982;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+/* CONTACT */
+.contact {
+    text-align: center;
+}
+
+.contact p {
+    color: #887982;
+    margin: 15px 0 25px;
+}
+
+.contact-info {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.contact-info i {
+    color: var(--dark-pink);
+    margin-right: 8px;
+}
+
+/* FOOTER */
+footer {
+    background: var(--dark);
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+footer span {
+    color: var(--pink);
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin: 20px 0;
+}
+
+.social-icons a {
+    background: #ffffff18;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.social-icons a:hover {
+    background: var(--pink);
+}
+
+/* RESPONSIVE */
+@media(max-width: 900px) {
+
+    .hero h1 {
+        font-size: 52px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 650px) {
+
+    header {
+        padding: 18px 6%;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 25px;
+        text-align: center;
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .header-icons {
+        display: none;
+    }
+
+    .hero {
+        min-height: 550px;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .product-grid,
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title {
+        font-size: 33px;
+    }
+
+    .offer h2 {
+        font-size: 35px;
+    }
+
+    .contact-info {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+
+    <div class="logo">
+        SWEET<span>SCOOP.</span>
+    </div>
+
+    <nav id="navbar">
+        <a href="#home">Home</a>
+        <a href="#products">Menu</a>
+        <a href="#about">About</a>
+        <a href="#offer">Offers</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="header-icons">
+        <i class="fa-solid fa-cart-shopping"
+        onclick="showCart()">
+            <span class="cart-count" id="cartCount">0</span>
+        </i>
+    </div>
+
+    <div class="menu-btn" onclick="toggleMenu()">
+        <i class="fa-solid fa-bars"></i>
+    </div>
+
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="small-text">
+            FRESH • CREAMY • DELICIOUS
+        </div>
+
+        <h1>
+            LIFE IS BETTER WITH <span>ICE CREAM</span>
+        </h1>
+
+        <p>
+            Discover your favourite flavours and enjoy
+            every sweet moment with our delicious,
+            freshly prepared ice creams.
+        </p>
+
+        <a href="#products" class="btn">
+            EXPLORE MENU
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </div>
+
+</section>
+
+<!-- FEATURES -->
+<section>
+
+    <div class="container features">
+
+        <div class="feature-card">
+            <i class="fa-solid fa-ice-cream"></i>
+            <h3>Fresh Ingredients</h3>
+            <p>Made with carefully selected ingredients.</p>
+        </div>
+
+        <div class="feature-card">
+            <i class="fa-solid fa-heart"></i>
+            <h3>Made With Love</h3>
+            <p>Every scoop is prepared with care and passion.</p>
+        </div>
+
+        <div class="feature-card">
+            <i class="fa-solid fa-truck-fast"></i>
+            <h3>Fast Delivery</h3>
+            <p>Enjoy delicious treats delivered to your door.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            OUR <span>POPULAR FLAVOURS</span>
+        </h2>
+
+        <p class="section-description">
+            Taste the happiness in every scoop.
+        </p>
+
+        <div class="product-grid">
+
+            <!-- PRODUCT 1 -->
+            <div class="product-card">
+
+                <img src="https://images.unsplash.com/photo-1560008581-09826d1de69e?w=700"
+                alt="Vanilla ice cream">
+
+                <div class="product-info">
+
+                    <span class="category">CLASSIC FLAVOUR</span>
+
+                    <h3>Vanilla Dream</h3>
+
+                    <p>Delicious and creamy classic vanilla ice cream.</p>
+
+                    <div class="product-bottom">
+                        <span class="price">Rs. 450</span>
+                        <button class="add-cart"
+                        onclick="addToCart('Vanilla Dream',450)">
+                            <i class="fa-solid fa-cart-plus"></i> Add
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- PRODUCT 2 -->
+            <div class="product-card">
+
+                <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=700"
+                alt="Chocolate ice cream">
+
+                <div class="product-info">
+
+                    <span class="category">CHOCOLATE</span>
+
+                    <h3>Chocolate Heaven</h3>
+
+                    <p>Rich chocolate flavour for chocolate lovers.</p>
+
+                    <div class="product-bottom">
+                        <span class="price">Rs. 550</span>
+                        <button class="add-cart"
+                        onclick="addToCart('Chocolate Heaven',550)">
+                            <i class="fa-solid fa-cart-plus"></i> Add
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- PRODUCT 3 -->
+            <div class="product-card">
+
+                <img src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=700"
+                alt="Strawberry ice cream">
+
+                <div class="product-info">
+
+                    <span class="category">FRUIT FLAVOUR</span>
+
+                    <h3>Strawberry Love</h3>
+
+                    <p>Sweet and refreshing strawberry ice cream.</p>
+
+                    <div class="product-bottom">
+                        <span class="price">Rs. 500</span>
+                        <button class="add-cart"
+                        onclick="addToCart('Strawberry Love',500)">
+                            <i class="fa-solid fa-cart-plus"></i> Add
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- PRODUCT 4 -->
+            <div class="product-card">
+
+                <img src="https://images.unsplash.com/photo-1501446529957-6226bd447c46?w=700"
+                alt="Ice cream cone">
+
+                <div class="product-info">
+
+                    <span class="category">SPECIAL FLAVOUR</span>
+
+                    <h3>Rainbow Scoop</h3>
+
+                    <p>A colourful and delightful ice cream experience.</p>
+
+                    <div class="product-bottom">
+                        <span class="price">Rs. 600</span>
+                        <button class="add-cart"
+                        onclick="addToCart('Rainbow Scoop',600)">
+                            <i class="fa-solid fa-cart-plus"></i> Add
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- PRODUCT 5 -->
+            <div class="product-card">
+
+                <img src="https://images.unsplash.com/photo-1516559828984-fb3b99548b21?w=700"
+                alt="Ice cream dessert">
+
+                <div class="product-info">
+
+                    <span class="category">SPECIAL DESSERT</span>
+
+                    <h3>Berry Delight</h3>
+
+                    <p>Sweet berry-inspired creamy dessert.</p>
+
+                    <div class="product-bottom">
+                        <span class="price">Rs. 650</span>
+                        <button class="add-cart"
+                        onclick="addToCart('Berry Delight',650)">
+                            <i class="fa-solid fa-cart-plus"></i> Add
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- PRODUCT 6 -->
+            <div class="product-card">
+
+                <img src="https://images.unsplash.com/photo-1488900128323-21503983a07e?w=700"
+                alt="Ice cream sundae">
+
+                <div class="product-info">
+
+                    <span class="category">PREMIUM</span>
+
+                    <h3>Dreamy Sundae</h3>
+
+                    <p>A beautiful sundae with a delicious topping.</p>
+
+                    <div class="product-bottom">
+                        <span class="price">Rs. 750</span>
+                        <button class="add-cart"
+                        onclick="addToCart('Dreamy Sundae',750)">
+                            <i class="fa-solid fa-cart-plus"></i> Add
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+
+    <div class="container about-grid">
+
+        <div class="about-image">
+
+            <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=900"
+            alt="Ice cream shop">
+
+        </div>
+
+        <div class="about-content">
+
+            <h2>ABOUT <span>SWEET SCOOP</span></h2>
+
+            <p>
+                Sweet Scoop is a modern ice cream shop concept
+                created to bring happiness through delicious
+                flavours and beautiful desserts.
+            </p>
+
+            <p>
+                We believe every scoop should be special.
+                Our website showcases a collection of
+                delicious flavours, colourful desserts
+                and a fun shopping experience.
+            </p>
+
+            <a href="#products" class="btn">
+                DISCOVER MORE
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SPECIAL OFFER -->
+<section class="offer" id="offer">
+
+    <h2>MAKE YOUR DAY SWEETER!</h2>
+
+    <p>
+        Discover your favourite ice cream flavours today.
+    </p>
+
+    <a href="#products" class="btn">
+        ORDER NOW
+        <i class="fa-solid fa-arrow-right"></i>
+    </a>
+
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            CUSTOMER <span>LOVE</span>
+        </h2>
+
+        <p class="section-description">
+            Sweet moments and happy customers.
+        </p>
+
+        <div class="testimonial-card">
+
+            <i class="fa-solid fa-quote-left"></i>
+
+            <p>
+                "A beautiful collection of ice cream flavours.
+                The website makes exploring delicious desserts
+                a fun experience!"
+            </p>
+
+            <h3>Happy Customer</h3>
+
+            <div style="color:#ffbd42;margin-top:10px;">
+                ★★★★★
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            GET IN <span>TOUCH</span>
+        </h2>
+
+        <p>
+            Have a question? We would love to hear from you.
+        </p>
+
+        <div class="contact-info">
+
+            <div>
+                <i class="fa-solid fa-envelope"></i>
+                hello@sweetscoop.com
+            </div>
+
+            <div>
+                <i class="fa-solid fa-phone"></i>
+                +94 77 123 4567
+            </div>
+
+            <div>
+                <i class="fa-solid fa-location-dot"></i>
+                Sri Lanka
+            </div>
+
+        </div>
+
+        <a href="mailto:hello@sweetscoop.com" class="btn">
+            SEND MESSAGE
+            <i class="fa-solid fa-paper-plane"></i>
+        </a>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    <div class="logo">
+        SWEET<span>SCOOP.</span>
+    </div>
+
+    <div class="social-icons">
+
+        <a href="#" aria-label="Facebook">
+            <i class="fa-brands fa-facebook-f"></i>
+        </a>
+
+        <a href="#" aria-label="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+        </a>
+
+        <a href="#" aria-label="TikTok">
+            <i class="fa-brands fa-tiktok"></i>
+        </a>
+
+        <a href="#" aria-label="Pinterest">
+            <i class="fa-brands fa-pinterest"></i>
+        </a>
+
+    </div>
+
+    <p>
+        © 2026 <span>SWEET SCOOP</span>.
+        All Rights Reserved.
+    </p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+
+// MOBILE MENU
+function toggleMenu() {
+
+    document.getElementById("navbar")
+    .classList.toggle("active");
+
+}
+
+document.querySelectorAll("#navbar a").forEach(link => {
+
+    link.addEventListener("click", () => {
+        document.getElementById("navbar")
+        .classList.remove("active");
+    });
+
+});
+
+// SHOPPING CART
+let cart = [];
+
+function addToCart(name, price) {
+
+    let existing = cart.find(item => item.name === name);
+
+    if(existing) {
+        existing.quantity++;
+    } else {
+        cart.push({
+            name: name,
+            price: price,
+            quantity: 1
+        });
+    }
+
+    updateCart();
+
+    alert(name + " added to your cart!");
+
+}
+
+// UPDATE CART
+function updateCart() {
+
+    let totalItems = cart.reduce(
+        (sum, item) => sum + item.quantity, 0
+    );
+
+    document.getElementById("cartCount")
+    .textContent = totalItems;
+
+}
+
+// SHOW CART
+function showCart() {
+
+    if(cart.length === 0) {
+
+        alert("Your shopping cart is empty!");
+
+        return;
+
+    }
+
+    let message = "YOUR SHOPPING CART\n\n";
+    let total = 0;
+
+    cart.forEach(item => {
+
+        let subtotal = item.price * item.quantity;
+
+        message += item.name +
+        " x " + item.quantity +
+        " = Rs. " + subtotal + "\n";
+
+        total += subtotal;
+
+    });
+
+    message += "\nTOTAL: Rs. " + total;
+
+    alert(message);
+
+}
+
+</script>
+
+</body>
+</html>
